@@ -1,0 +1,62 @@
+body {
+  font-family: Segoe UI, Arial, sans-serif;
+  padding: 16px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input, select, button {
+  padding: 8px;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.sheet-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sheet-menu-title {
+  font-weight: 600;
+}
+
+.sheet-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.sheet-item {
+  text-align: left;
+  background: #f3f1f1;
+  border: 1px solid rgb(208, 208, 208);
+  cursor: pointer;
+}
+    
+
+
+#status {
+  margin-top: 8px;
+  color: #f4efef;
+}

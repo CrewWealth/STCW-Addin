@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STCW Motorman</title>
+
+  <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css"/>
+  <link href="taskpane.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="ms-font-m">
+  <main class="container">
+    <section id="homeView">
+      <h1>STCW Motorman</h1>
+      <button id="goOverview" type="button">Add to Overview</button>
+      <button id="goSheet" type="button">Create / Open Sheet</button>
+    </section>
+
+    <section id="overviewView" class="hidden">
+      <h2>Add to Overview</h2>
+
+      <label for="ship">Ship</label>
+      <input id="ship" type="text" data-next="functionName" />
+
+      <label for="functionName">Function</label>
+      <input id="functionName" type="text" data-next="crewId" />
+
+      <label for="crewId">ID number</label>
+      <input id="crewId" type="text" placeholder="e.g. 625503" inputmode="numeric" data-next="firstName" />
+
+      <label for="firstName">First name</label>
+      <input id="firstName" type="text" data-next="lastName" />
+
+      <label for="lastName">Last name</label>
+      <input id="lastName" type="text" data-next="course" />
+
+      <label for="course">Course</label>
+      <input id="course" type="text" data-next="validFrom" />
+
+      <label for="validFrom">Valid From</label>
+      <input id="validFrom" type="text" placeholder="-" data-next="dateJoined" />
+
+      <label for="dateJoined">Date joined</label>
+      <input id="dateJoined" type="text" placeholder="-" data-next="disembark" />
+
+      <label for="disembark">Disembark</label>
+      <input id="disembark" type="text" placeholder="-" data-next="addOverview" />
+
+      <button id="addOverview" type="button">Save to Overview</button>
+      <button id="backFromOverview" type="button">Back</button>
+    </section>
+
+    <section id="sheetView" class="hidden">
+      <h2>Create / Open Sheet</h2>
+
+      <label for="sheetCrewId">ID number</label>
+      <input id="sheetCrewId" type="text" placeholder="e.g. 625503" inputmode="numeric" data-next="templateChoice" />
+
+      <label for="templateChoice">Template</label>
+      <select id="templateChoice" data-next="createSheet">
+        <option value="rating">Rating skillset</option>
+        <option value="able">Able seafarer skillset</option>
+        <option value="current">Current skillset</option>
+      </select>
+
+      <button id="createSheet" type="button">Create / Open Sheet</button>
+      <button id="toggleSheets" type="button">Show Sheets</button>
+
+      <div id="sheetMenu" class="hidden">
+        <div class="sheet-menu-title">Select a sheet</div>
+        <div id="sheetMenuList" class="sheet-menu-list"></div>
+      </div>
+
+      <button id="backFromSheet" type="button">Back</button>
+    </section>
+
+    <p id="status"></p>
+  </main>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
